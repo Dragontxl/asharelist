@@ -1,0 +1,21 @@
+{
+  "name": "a-stock-list-worker",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker to fetch A stock list and save to R2",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build": "tsc -p tsconfig.action.json",
+    "action": "npm run build && node dist/action-run.js"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240701.0",
+    "@types/node": "^20.14.0",
+    "typescript": "^5.4.5",
+    "wrangler": "^3.57.0"
+  }
+}

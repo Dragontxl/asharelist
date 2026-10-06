@@ -1,0 +1,32 @@
+name = "a-stock-list-worker"
+main = "src/index.ts"
+compatibility_date = "2024-07-01"
+
+[[r2_buckets]]
+binding = "R2_BUCKET"
+bucket_name = "ashare"
+
+# D1 数据库绑定 - 直接写入 stock_list 表，避免 R2 文件中转解析
+[[d1_databases]]
+binding = "DB"
+database_name = "ashare-data-db"
+database_id = "5028cbda-a671-4469-a45d-e17897aa1aaa"
+
+# 自定义域名路由 - 让 ashare-data worker 可以通过 HTTP 调用
+# 不再需要独立 cron，由 ashare-data 的 15:05 (5 7 * * *) cron 通过 callStockListWorker 触发
+[[routes]]
+pattern = "a-stock-list-worker.ldragon.xyz/*"
+zone_name = "ldragon.xyz"
+
+[env.production]
+name = "a-stock-list-worker"
+[[env.production.r2_buckets]]
+binding = "R2_BUCKET"
+bucket_name = "ashare"
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "ashare-data-db"
+database_id = "5028cbda-a671-4469-a45d-e17897aa1aaa"
+[[env.production.routes]]
+pattern = "a-stock-list-worker.ldragon.xyz/*"
+zone_name = "ldragon.xyz"

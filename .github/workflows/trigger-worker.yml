@@ -1,0 +1,16 @@
+name: Trigger A-Stock-List Worker
+
+on:
+  schedule:
+    # UTC 15:00 = 北京时间 23:00
+    - cron: '0 15 * * *'
+  workflow_dispatch:  # 支持手动触发
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Cloudflare Worker
+        run: |
+          curl -X GET https://a-stock-list-worker.tangsong-001.workers.dev
+          echo "Worker triggered at $(date)"
